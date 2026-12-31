@@ -1,0 +1,61 @@
+# État du projet — réécrit à chaque jalon
+
+Dernière mise à jour : 2026-12-31, fin de l'étape 2. **Idée choisie par l'utilisateur : 1 Fracas.** Base jouable de bout
+en bout livrée ; **en attente des demandes d'itération une par une (étape 3)**.
+
+## Décisions prises
+
+| Sujet | Décision |
+|---|---|
+| Moteur | **Jeu Web natif** : TypeScript + Three.js (WebGL2) + Vite, physique cannon-es quand utile. Unity 6 ne tient pas sur ce sandbox (≈ 10 Go installés pour ~6,5 Go de disque ; CDN Unity routé vers la Chine). |
+| Assets | **Zéro fichier binaire** : géométrie, SFX et musique synthétisés en code. Visuels de pitch par génération d'images z.ai. |
+| Higgsfield, Google Slides | Non disponibles (l'utilisateur ne fournit rien) → replis : images z.ai, clips = **vraies maquettes Three.js**, deck en `.pptx` + HTML public. |
+| Hébergement | **GitHub : `melenng33k/Mobilegame1`** (créé par l'utilisateur, `main`). Contenu poussé par le connecteur via `npm run gh:export` (miroir texte ; images du deck en `.webp.b64`), workflow `.github/workflows/pages.yml` (npm ci → build → deck → site → Pages). + panneau Aperçu z.ai (port 3000). |
+| Idées | 3 idées pitchées (**Fracas**, Lumen, Pulse) ; **Fracas choisi** le 2026-12-31. Concept et DA : `docs/JEU.md`. |
+| Jeu | `game/src/game/` : `game.ts` (états, score, boules, juice), `levels.ts` (générateur déterministe), `tower.ts` (physique cannon-es, verre qui se brise), `pendulum.ts`, `hud.ts`. |
+
+## Chaînes (toutes testées ici)
+
+| Chaîne | Statut |
+|---|---|
+| `npm run dev` : `/` builds, `/dev/` jeu en dev, `/deck/` deck public | OK, preview-check `ready` |
+| Chrome headless iPhone (taps, console, captures, `--eval`) | OK |
+| Partie entière automatisée (`node scripts/play_fracas.mjs`) : lâcher gagnant ×2, ratés ×3, fin de partie, rejouer | OK, zéro erreur |
+| Build Vite prod (chemins relatifs, PWA, SW) en HTTP simple | OK, 570 Ko |
+| Génération d'images z.ai (`z-ai image -s 768x1344`) | OK, ~33 s/image, 2 en parallèle max |
+| Slides HTML → `.pptx` (compétence pptx, `batch_html2pptx.js`) | OK, 9 slides, 3,7 Mo, `download/pitch-3-idees.pptx` |
+| Deck public (`deck/`, slides + 3 maquettes jouables) | OK, testé desktop et téléphone |
+| git | OK (5 commits) |
+| GitHub | `Mobilegame1` : **3 fichiers poussés** (README, index.html, .gitignore ; commit `5c1ff72`). Les 3 poussées suivantes (sources, docs+slides, images b64) ont été **refusées par l'utilisateur** dans la confirmation web — elles ont été lancées en parallèle, donc 3 demandes d'un coup. Rien d'autre n'a été poussé ; ne pas retenter sans son accord (`gh-export/` prêt, 67 fichiers ≈ 400 Ko, ~5 commits de ≤ 90 Ko, un seul agent, en séquence). |
+
+## Fait
+
+- Préflight, brief, stack, serveur, harness, PWA, zones sûres.
+- Étude de marché → `docs/MARCHE.md` ; deck 9 slides + `.pptx` + deck public (`deck/`) avec maquettes.
+- **Base jouable Fracas** : balancement → lâcher → physique (cannon-es) → verre qui se brise → bloc faible (slow-motion ×2)
+  → bilan (≥ 70 % gagné, 100 % = PARFAIT + série) → 3 boules → partie finie → rejouer ; niveaux infinis déterministes
+  (mur / pyramide / colonnes / arche, verre → bois → pierre, plus vite) ; HUD, textes flottants, éclats, tremblement,
+  sons synthétisés, record et plus haut niveau en `localStorage`. Testé en partie entière dans Chrome iPhone.
+- `docs/JEU.md` (concept, boucle, bible DA).
+
+## En cours
+
+- Rien ; attente de la première demande d'itération.
+
+## À faire
+
+1. Sur accord de l'utilisateur : pousser les 67 fichiers de `gh-export/` (un agent, en séquence, ~5 commits → une confirmation chacun), puis Pages : le workflow tente `enablement: true` ; sinon 1 clic (Settings → Pages → Source : GitHub Actions). URL : https://melenng33k.github.io/Mobilegame1/ .
+2. Build v1 quand l'utilisateur le demande (`npm run build` + tag `build-v1`).
+3. Idées d'itération (à proposer) : cadrage plus serré (tour plus grande à l'écran), musique de fond légère, ombres
+   portées fausses, vibreur iOS (pas d'API), niveaux à deux tours, partage du score.
+
+## Bugs connus / pièges
+
+- Chrome headless réclame `/favicon.ico` (404 sans conséquence) ; sans les flags SwiftShader, WebGL est refusé.
+- Ne jamais mettre de commentaire `//` avant `<!DOCTYPE>` dans un HTML (rendu comme texte + quirks mode).
+- Les guillemets « » d'un brief de slide se retrouvent tels quels dans les titres : les retirer après rendu.
+- Les `<span>` réduits à une espace sont avalés par `batch_html2pptx.js` : utiliser `word-spacing`.
+- cannon-es : ne jamais retirer un corps pendant `world.step` (erreur `wakeUpAfterNarrowphase`) : mettre en file et appliquer après.
+- HUD : toute couche DOM pleine page intercepte les taps → `#ui * { pointer-events: none }`, boutons seuls en `auto`.
+- Le serveur de dev meurt au redémarrage de session : `setsid nohup node scripts/serve.mjs … &` puis preview-check.
+- La boule sort du cadre à l'extrémité gauche du balancement (≈ 0,4 s) : acceptable v1, à revoir si demandé.
