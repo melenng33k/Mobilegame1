@@ -1,0 +1,30 @@
+# Dépendances et caches — jamais dans git
+node_modules/
+Library/
+Temp/
+Logs/
+obj/
+UserSettings/
+*.csproj
+*.sln
+.vs/
+.idea/
+.DS_Store
+# Outils clonés (re-clonables en une commande, voir CLAUDE.md)
+tools/unity-agent-plugin/
+# Licences et secrets
+*.ulf
+*.alf
+.env
+.env.*
+secrets/
+# Rendus temporaires
+render/
+/tmp/
+# Générés (jamais dans git) : les builds et le deck sont compilés par GitHub Actions pour Pages
+Builds/
+deck/
+site/
+gh-export/
+*.b64
+!download/img/*.b64

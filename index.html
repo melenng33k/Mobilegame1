@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1b2f">
+<title>Fracas — jeu mobile</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+         padding: calc(env(safe-area-inset-top) + 24px) 24px calc(env(safe-area-inset-bottom) + 24px);
+         background: #1b1b2f; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; text-align: center; }
+  h1 { font-size: 44px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+  h1 span { color: #ff6b35; }
+  p { margin: 0; color: rgba(255,255,255,.75); max-width: 420px; }
+  nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  a { padding: 16px 28px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 17px; }
+  a.play { background: #ff6b35; color: #fff; box-shadow: 0 10px 30px rgba(255,107,53,.35); }
+  a.alt { background: rgba(255,255,255,.1); color: #fff; }
+  small { color: rgba(255,255,255,.45); }
+</style>
+</head>
+<body>
+  <h1>Fra<span>cas</span></h1>
+  <p>Une boule de démolition, une chaîne, un tap. Lâche au bon moment, tout s'effondre.</p>
+  <nav>
+    <a class="play" href="Builds/">Jouer →</a>
+    <a class="alt" href="deck/">Pitch : 3 idées de jeu →</a>
+    <a class="alt" href="https://github.com/melenng33k/Mobilegame1">Code source →</a>
+  </nav>
+  <small>Web natif · 0 asset binaire · iPhone Safari</small>
+</body>
+</html>
