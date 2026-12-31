@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Les codes des créatives 2026</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Accent corail assombri réservé au texte : AA 4.5:1 sur les cartes #f6f7f9 (~4,8:1).
+     L’accent pur #ff6b35 reste réservé aux aplats décoratifs. */
+  :root { --accent-ink: #c2410c; }
+  html, body { margin: 0; padding: 0; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  /* resserre la cellule « espace » de la mono (0,6 em → ~0,3 em) sans toucher au texte */
+  .s4 { display: flex; flex-direction: column; }
+  .headline { font: 700 var(--fs-h1)/1.1 var(--font-heading); letter-spacing: -0.02em; color: var(--primary); margin-bottom: 8px; }
+  .subline { font: 400 var(--fs-body)/1.5 var(--font-body); color: var(--ink-2); }
+  .codes { flex: 1 1 0; min-height: 0; margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .code { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 16px 18px 14px; }
+  .fig { font: 700 40px/1 var(--font-num); letter-spacing: -0.02em; word-spacing: -0.3em; color: var(--accent-ink); white-space: nowrap; }
+  .fig.wide { font-size: var(--fs-h2); line-height: 1.15; white-space: normal; }
+  .code .txt { font: 400 var(--fs-body)/1.3 var(--font-body); color: var(--primary); margin-top: 8px; }
+  .nowrap { white-space: nowrap; }
+  .code .src { font: 400 var(--fs-micro)/1.4 var(--font-body); color: var(--ink-2); margin-top: auto; padding-top: 4px; }
+  .band { margin-top: 16px; background: var(--accent-soft); border-radius: 20px; padding: 16px 20px; font: 600 var(--fs-body)/1.5 var(--font-body); color: var(--primary); text-wrap: balance; }
+  .footnote { font: 400 var(--fs-micro)/1.4 var(--font-body); color: var(--ink-2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="slide s4 flex flex-col">
+  <h1 class="headline">Les codes de 2026 : un objet, un doigt, une règle</h1>
+  <p class="subline">Ce que montrent les publicités de jeux casual qui tournent en ce moment.</p>
+  <div class="codes grid grid-cols-3 gap-5">
+    <div class="card code">
+      <div class="fig num">21 / 36</div>
+      <p class="txt">créas ouvrent sur un seul objet et un doigt, sans personne, interaction &lt; 1 s</p>
+      <p class="src">(AppGrowing, nov. 2026)</p>
+    </div>
+    <div class="card code">
+      <div class="fig num">+350 %</div>
+      <p class="txt">d’ads pour Meowdoku en expliquant la règle : un chat par couleur</p>
+      <p class="src">(AppGrowing, juil. 2026)</p>
+    </div>
+    <div class="card code">
+      <div class="fig wide num">Orange · violet · jaune · noir</div>
+      <p class="txt">palette dominante, contrastes forts sur fond sombre</p>
+      <p class="src">(13 710 ads, AppGrowing)</p>
+    </div>
+    <div class="card code">
+      <div class="fig num">52,9 %</div>
+      <p class="txt">du temps de jeu US vient des femmes, 33,7 % des <span class="nowrap">45+ :</span> lisible sans son, UI large</p>
+      <p class="src">(Moloco, déc. 2026)</p>
+    </div>
+    <div class="card code">
+      <div class="fig num">9:16 · ≥ 10 s</div>
+      <p class="txt">gameplay à 0:00, son activé, <span class="nowrap">70-75 % de vidéos</span></p>
+      <p class="src">(AppGrowing, TikTok)</p>
+    </div>
+    <div class="card code">
+      <div class="fig num">+49 % IPM</div>
+      <p class="txt">le playable vend le vrai cœur de jeu, pas un faux mini-jeu</p>
+      <p class="src">(Moloco)</p>
+    </div>
+  </div>
+  <div class="band">Conséquence pour nous : le jeu et sa publicité sont le même <span class="nowrap">code —</span> la boucle doit se filmer seule, en portrait, avec un seul geste.</div>
+  <p class="footnote">Sources : AppGrowing (03/11/2026, 16/07/2026, 23/12/2026), Moloco (08/12/2026, 10/06/2025), GetHookd.</p>
+</div>
+</body>
+</html>

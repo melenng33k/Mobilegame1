@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Recommandation et prochaines étapes</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Mise en page de secours : la slide reste correcte même si le CDN Tailwind ne répond pas.
+     (Tailwind, quand il est chargé, reprend la main sur les utilitaires.) */
+  h1, h2, h3, p, ul, ol, li { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  .slide { display: flex; flex-direction: column; }
+
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--primary); }
+  .h2 { font-family: var(--font-heading); font-size: var(--fs-h2); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: var(--primary); }
+
+  /* Deux colonnes 55 / 45, même hauteur, avant le bandeau sombre. */
+  .cols { display: flex; gap: 24px; margin-top: 12px; height: 420px; }
+  .choice { flex: 0 0 calc(55% - 12px); display: flex; flex-direction: column; justify-content: center; padding: 28px 32px; }
+  .rule { margin: 12px 0; }
+  .bullets { display: flex; flex-direction: column; gap: 12px; }
+  .bullets li { position: relative; padding-left: 20px; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-2); }
+  .bullets li::before { content: ""; position: absolute; left: 2px; top: 12px; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+  .bullets strong { color: var(--primary); font-weight: 700; }
+
+  .plan { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .steps { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .steps li { display: flex; align-items: flex-start; gap: 12px; font-size: var(--fs-body); line-height: 1.4; color: var(--primary); }
+  .badge { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: var(--primary); font-family: var(--font-num); font-weight: 700; font-size: var(--fs-small); line-height: 1; } /* chiffre primaire sur accent : 6,3:1 */
+  .num { font-weight: 500; word-spacing: -0.2em; }
+  .shapes { flex: 1 1 auto; min-height: 100px; width: 260px; margin-top: 18px; margin-left: auto; border-radius: 20px; overflow: hidden; }
+  .shapes img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  .band { margin-top: 12px; height: 88px; border-radius: 20px; background: var(--primary); display: flex; align-items: center; padding: 0 36px; }
+  .band h2 { font-size: var(--fs-h2); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: #fff; }
+  .band .num { color: var(--accent); font-weight: 700; } /* accent sur fond primaire : 6,3:1 */
+  .foot { margin-top: 6px; font-size: var(--fs-micro); line-height: 1.4; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <h1 class="h1">Recommandation et prochaines étapes</h1>
+
+  <div class="cols flex gap-6">
+    <section class="choice card" aria-labelledby="choice-title">
+      <h2 id="choice-title" class="h2">Notre choix : Fracas</h2>
+      <div class="rule"></div>
+      <ul class="bullets flex flex-col gap-3">
+        <li>La boucle la plus filmable : une créative = le jeu, échec visible en <span class="num">15</span>&nbsp;s.</li>
+        <li>«&nbsp;Géométrie + action&nbsp;» : la seule catégorie géométrique primée en 2026, sans clone évident.</li>
+        <li>Large audience, physique en pur JavaScript, zéro asset : un prototype en une semaine.</li>
+      </ul>
+    </section>
+
+    <section class="plan" aria-labelledby="plan-title">
+      <h2 id="plan-title" class="h2">Plan</h2>
+      <ol class="steps flex flex-col gap-2">
+        <li><span class="badge">1</span><span>Base jouable : niveaux, juice, son synthétisé — quelques heures.</span></li>
+        <li><span class="badge">2</span><span>Build Web v1, test iPhone Safari via l’Aperçu puis GitHub Pages.</span></li>
+        <li><span class="badge">3</span><span>Publication Web-first : TikTok Mini Games, Poki, zéro budget UA.</span></li>
+        <li><span class="badge">4</span><span>Cibles : <span class="num">D1</span> &gt; <span class="num">40&nbsp;%</span>, <span class="num">D7</span> &gt; <span class="num">15&nbsp;%</span>, sessions &lt; <span class="num">90&nbsp;s</span>.</span></li>
+      </ol>
+      <div class="shapes">
+        <img src="../img/shapes.webp" alt="Décoration : formes géométriques orange et violettes">
+      </div>
+    </section>
+  </div>
+
+  <div class="band">
+    <h2>À toi de choisir : <span class="num">1</span> Fracas · <span class="num">2</span> Lumen · <span class="num">3</span> Pulse</h2>
+  </div>
+
+  <p class="foot">Seuils de rétention : GameTactics, oct. 2026.</p>
+
+</div>
+</body>
+</html>

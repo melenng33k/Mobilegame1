@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Idée 3 — Pulse</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Mise en page de secours : la slide reste correcte même si le CDN Tailwind ne répond pas.
+     (Tailwind, quand il est chargé, reprend la main sur les utilitaires.) */
+  h1, h2, h3, p, ul, li { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .slide { display: flex; align-items: flex-start; }
+
+  /* Pastille catégorie : accent-soft + texte primaire (16:1) — l’accent seul sur fond doux ne fait que 2,6:1. */
+  .pill { color: var(--primary); align-self: flex-start; }
+  .pill::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 999px; background: var(--accent); }
+
+  /* Colonne visuels : illustration pleine hauteur + cadre téléphone chevauchant l’angle bas-droit. */
+  .visual-col { position: relative; flex: none; width: 432px; height: 608px; margin-right: 36px; }
+  .visual { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 24px; }
+  .phone { position: absolute; right: -24px; bottom: 0; width: 220px; border: 6px solid var(--primary); border-radius: 16px; overflow: hidden; background: var(--primary); box-shadow: 0 14px 34px rgba(15, 23, 42, 0.18); }
+  .phone img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 844; object-fit: cover; }
+
+  .text-col { display: flex; flex-direction: column; flex: none; width: 668px; height: 608px; }
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--primary); margin-top: 10px; }
+  .tagline { font-size: var(--fs-h3); font-weight: 500; line-height: 1.25; color: var(--ink-2); margin-top: 6px; }
+  .pill-rule { display: inline-flex; align-items: center; align-self: flex-start; flex: none; margin-top: 12px; padding: 6px 16px; border-radius: 999px; background: var(--accent); color: var(--primary); font-weight: 700; font-size: var(--fs-body); line-height: 1.2; }
+  .bullets { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .bullets li { position: relative; padding-left: 20px; font-size: var(--fs-body); line-height: 1.42; color: var(--ink-2); }
+  .bullets li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+  .bullets strong { color: var(--primary); font-weight: 700; }
+  .num { font-weight: 500; word-spacing: -0.2em; }
+  .foot { margin-top: auto; padding-top: 6px; font-size: var(--fs-micro); line-height: 1.4; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="slide flex items-start">
+
+  <!-- Colonne visuels (gauche) -->
+  <div class="visual-col relative shrink-0">
+    <img class="visual" src="../img/pulse.webp" alt="Illustration générée de Pulse : noyau orange et billes en orbite sur fond noir-violet">
+    <div class="phone absolute">
+      <img src="../img/mock_pulse.webp" alt="Capture du prototype Three.js jouable de Pulse">
+    </div>
+  </div>
+
+  <!-- Colonne texte (droite) -->
+  <div class="text-col flex flex-col">
+    <span class="pill inline-flex self-start items-center gap-2">IDÉE 3 · JOUER EN RYTHME</span>
+    <h1 class="h1">Pulse — ta musique se construit en jouant</h1>
+    <p class="tagline">Chaque tap parfait ajoute une couche.</p>
+    <span class="pill-rule">Tape quand la bille touche l’anneau</span>
+    <ul class="bullets flex flex-col gap-2">
+      <li><strong>Boucle</strong> — des billes arrivent sur le tempo (<span class="num">112</span> BPM) ; parfait → une couche de plus (grosse caisse, charley, basse, accord, lead, éclats) ; raté → une couche tombe. Tu ne suis pas la musique, tu la construis.</li>
+      <li><strong>Pourquoi ça marche</strong> — le rythme reste un pilier (Magic Tiles 3 : <span class="num">7,9&nbsp;M</span> de téléchargements/mois, playables <span class="num">+61&nbsp;%</span> de CVR) ; la musique <span class="num">100&nbsp;%</span> synthétisée, c’est zéro licence et un contenu natif TikTok.</li>
+      <li><strong>Audience</strong> — plus jeune, combo et score à partager, cadence de contenu élevée.</li>
+      <li><strong>Direction artistique</strong> — noir-violet, noyau orange qui gagne des facettes à chaque couche, éclats jaune et violet.</li>
+      <li><strong>Faisable</strong> — Web Audio avec ordonnanceur en avance, zéro fichier ; risque : la latence audio sur mobile.</li>
+    </ul>
+    <p class="foot mt-auto">Maquette : la capture est le vrai prototype Three.js.</p>
+  </div>
+
+</div>
+</body>
+</html>

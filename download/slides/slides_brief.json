@@ -1,0 +1,81 @@
+{
+  "design": {
+    "title": "3 idées de jeu mobile — deck de pitch",
+    "style_name": "Sobre, fond blanc, style deck investisseur",
+    "palette": { "background": "#ffffff", "primary": "#0f172a", "accent": "#ff6b35" },
+    "typography": { "heading": "Inter", "body": "Inter", "numeric": "JetBrains Mono" },
+    "reference": "Deck investisseur minimaliste (Apple keynote blanc, chiffres JetBrains Mono, un seul accent corail)"
+  },
+  "global_css_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/global.css",
+  "slides_dir": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides",
+  "language": "fr",
+  "speaker_notes": "none",
+  "slides": [
+    {
+      "title": "Couverture — 3 idées de jeu mobile",
+      "layout": "cover",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_01.html",
+      "mockup": null,
+      "task_brief": "Cover slide, white background. Left 58 % text column, right 42 % image.\n\nText, verbatim:\n- Small pill (accent color): « DECK DE PITCH · 31 DÉCEMBRE 2026 »\n- Headline (display size, 800 weight, tight letter-spacing): « Trois idées de jeu mobile »\n- Sub-headline (h3, muted): « Hyper-casual Web · portrait · un doigt · géométrique · 100 % code »\n- One line of body text: « Une étude du marché casual et hybrid-casual 2025-2026, les codes des créatives qui tournent, et trois boucles de jeu dont la maquette est déjà jouable. »\n- Row of 5 small outline pills (border 1px var(--line), text var(--ink-2)): « Compris en 3 s » · « Jouable à un doigt » · « Satisfaisant à regarder » · « Peu d’assets » · « Safari iPhone »\n- Bottom-left footnote (micro, faint): « Generated images for illustration; maquettes Three.js jouables dans la version HTML. »\n\nImage: right column, rounded 24px corners, object-fit cover, full height of the slide content area: ../img/cover.webp"
+    },
+    {
+      "title": "Le marché en chiffres",
+      "layout": "stats",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_02.html",
+      "mockup": null,
+      "task_brief": "Stats slide: a headline on top and a grid of 6 stat cards (3 columns × 2 rows, 20px gap), each card = big number (JetBrains Mono, 56px, primary) + label (18px) + source line (14px, faint). Last card uses the accent color for its number.\n\nHeadline: « Le marché : le puzzle absorbe tout, l’hyper-casual pur s’efface »\nSub-line (muted): « Chaque chiffre garde son périmètre : IAP stores, téléchargements, pub. »\n\nCards, verbatim:\n1. « 56 Md$ » / « Revenus IAP des jeux mobiles en 2026 (58 Md$ en 2025) » / « Sensor Tower, déc. 2026 »\n2. « 47 Md » / « Téléchargements en 2026, −10 % sous le pic de 2023 » / « Sensor Tower, déc. 2026 »\n3. « 4,14 Md$ » / « Puzzle au T3 2026 (+13 %) : au niveau de la stratégie » / « Deconstructor of Fun, déc. 2026 »\n4. « +37 % » / « IAP hybrid-casual : le noyau hyper-casual + une méta légère » / « Sensor Tower, mars 2025 »\n5. « 70 M » / « Téléchargements de Meowdoku, puzzle logique géométrique, en 7 mois » / « Sensor Tower, déc. 2026 »\n6. « 2 000+ » / « Block puzzles publiés au 1er semestre 2026 (+89 %) : la saturation » / « AppMagic, juil. 2026 »\n\nBottom footnote (micro, faint, full width): « Sources : Sensor Tower (Gaming Reloaded 2026, State of Mobile Gaming 2025, Meowdoku), AppMagic Casual H1 2026, Deconstructor of Fun. »"
+    },
+    {
+      "title": "Ça marche / ça sature",
+      "layout": "comparison",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_03.html",
+      "mockup": null,
+      "task_brief": "Comparison slide: headline, then two equal columns as cards (20px gap). Left card title « Ça marche en 2026 » (accent color, with a small filled dot), right card title « Ça sature ou décline » (var(--ink-2), with an outlined dot). Each column: 5 bullets, bold lead-in followed by a short detail, 18px, 1.5 line-height. No icons.\n\nHeadline: « Où se trouve l’angle »\n\nLeft column, verbatim:\n- **Puzzle logique géométrique, femmes 35-55** — Meowdoku : 70 M de téléchargements, 15,8 M$ de pub en nov. 2026 ; Pixel Flow! racheté plus d’1 Md$.\n- **Géométrie + action** — BALL x PIT, jeu iPhone de l’année 2026 (Apple).\n- **Rythme** — Magic Tiles 3, 7,9 M de téléchargements en nov. 2026.\n- **Jeu Web instantané** — TikTok Mini Games (HTML5, 10 marchés, mai 2026) ; Poki, 100 M de joueurs par mois.\n- **Playables** — +49 % d’IPM ; « une action, boucle d’essai ».\n\nRight column, verbatim:\n- **Block, sort, flow** — 2 000+ block puzzles en 6 mois ; Magic Sort et Color Block quittent le top 20 en nov. 2026.\n- **Match-3** — 120 lancements en 2026, aucun au-dessus de 100 k$/mois.\n- **Idle en déclin** ; runner et .io tenus par des titres de 10-15 ans.\n- **ASMR en thème** — aucun hit mondial en 2026.\n- **« 99 % fail »** — commoditisé, ~80 % des annonceurs.\n\nBottom band (full width, card with accent-soft background #fff1ea, 20px radius, 20px padding), text verbatim: « L’angle : une contrainte géométrique simple + une seconde mécanique (timing, lumière, musique), pensée pour la créative dès la première seconde. »\n\nFootnote (micro, faint): « Sources : Sensor Tower, AppMagic, mobilegamer.biz, AppGrowing, Moloco. »"
+    },
+    {
+      "title": "Les codes des créatives 2026",
+      "layout": "key message",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_04.html",
+      "mockup": null,
+      "task_brief": "Key-message slide built as a 2 × 3 grid of six small cards (20px gap), each card = a big figure or short label (JetBrains Mono 40px, accent) on top and 1-2 lines of text (16px) below. Headline on top.\n\nHeadline: « Les codes de 2026 : un objet, un doigt, une règle »\nSub-line (muted): « Ce que montrent les publicités de jeux casual qui tournent en ce moment. »\n\nSix cards, verbatim:\n1. « 21 / 36 » / « créas ouvrent sur un seul objet et un doigt, sans personne, interaction < 1 s » (AppGrowing, nov. 2026)\n2. « +350 % » / « d’ads pour Meowdoku en expliquant la règle : un chat par couleur » (AppGrowing, juil. 2026)\n3. « Orange · violet · jaune · noir » / « palette dominante, contrastes forts sur fond sombre » (13 710 ads, AppGrowing)\n4. « 52,9 % » / « du temps de jeu US vient des femmes, 33,7 % des 45+ : lisible sans son, UI large » (Moloco, déc. 2026)\n5. « 9:16 · ≥ 10 s » / « gameplay à 0:00, son activé, 70-75 % de vidéos » (AppGrowing, TikTok)\n6. « +49 % IPM » / « le playable vend le vrai cœur de jeu, pas un faux mini-jeu » (Moloco)\n\nBottom band (accent-soft card), text verbatim: « Conséquence pour nous : le jeu et sa publicité sont le même code — la boucle doit se filmer seule, en portrait, avec un seul geste. »\n\nFootnote (micro, faint): « Sources : AppGrowing (03/11/2026, 16/07/2026, 23/12/2026), Moloco (08/12/2026, 10/06/2025), GetHookd. »"
+    },
+    {
+      "title": "Idée 1 — Fracas",
+      "layout": "split text+image",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_05.html",
+      "mockup": 1,
+      "mockup_note": "Tape pour lâcher la boule",
+      "task_brief": "Idea slide, white background. Left column (38 %): the AI visual ../img/fracas.webp as a tall rounded (24px) image filling the column height. Next to it, overlapping the bottom-right corner of that image, a small phone-like frame (220px wide, auto height, 16px radius, subtle shadow, 6px dark border #111) containing the real game capture ../img/mock_fracas.webp. Right column (remaining width) carries the pitch.\n\nRight column text, verbatim:\n- Pill (accent-soft): « IDÉE 1 · CASSER »\n- Title (h1): « Fracas — la boule de démolition »\n- Tagline (h3, muted): « Lâche au bon moment, tout s’effondre. »\n- Rule pill (filled accent, white text): « Tape pour lâcher la boule »\n- 5 bullets (18px, bold lead-in):\n  • **Boucle** — une tour, une chaîne, un tap. Le bon timing touche le « bloc faible » : slow-motion et score ×2 ; les tours durcissent (verre → bois → pierre).\n  • **Pourquoi ça marche** — la destruction est la boucle la plus filmable ; l’échec se voit en 15 s, et « géométrie + action » est la catégorie primée en 2026.\n  • **Audience** — large, sessions sous 60 s, relance instantanée : ce qui fait tenir Paper.io 2 et Block Blast!.\n  • **Direction artistique** — fond bleu nuit, blocs saturés jaune, orange, rose, violet, bleu ; boule corail ; éclats cubiques.\n  • **Faisable** — physique cannon-es en pur JavaScript, zéro asset, maquette déjà jouable.\n- Footnote (micro, faint): « Maquette : la capture est le vrai prototype Three.js. »"
+    },
+    {
+      "title": "Idée 2 — Lumen",
+      "layout": "split text+image",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_06.html",
+      "mockup": 2,
+      "mockup_note": "Un tap fige l’anneau · aligne les ouvertures",
+      "task_brief": "Idea slide, white background, mirrored layout: the pitch on the LEFT column (text first), the visuals on the RIGHT (38 %): AI visual ../img/lumen.webp as a tall rounded (24px) image, with a small phone-like frame (220px wide, auto height, 16px radius, subtle shadow, 6px dark border #111) containing the real game capture ../img/mock_lumen.webp overlapping the bottom-LEFT corner of that image.\n\nLeft column text, verbatim:\n- Pill (accent-soft): « IDÉE 2 · ALIGNER »\n- Title (h1): « Lumen — laisse passer la lumière »\n- Tagline (h3, muted): « Tourne les anneaux, fige-les, aligne les ouvertures. »\n- Rule pill (filled accent, white text): « Un tap fige l’anneau actif »\n- 5 bullets (18px, bold lead-in):\n  • **Boucle** — quatre anneaux tournent à des vitesses différentes ; un tap fige le tien ; quand tout est figé, le rayon part et ne passe que si les ouvertures sont alignées.\n  • **Pourquoi ça marche** — puzzle géométrique minimaliste plus une pointe de timing : le profil de Meowdoku (69 % de femmes) et la vague rotation (Rotate Rings, 3 814 créas TikTok en nov. 2026).\n  • **Zen, sans échec punitif** — stress-relief, pub récompensée pour un indice, sessions de 2 minutes.\n  • **Direction artistique** — violet-noir profond, anneaux violet, bleu, rose, orange, bouchons jaunes, rayon orange.\n  • **Faisable** — zéro physique, zéro asset, 60 fps garantis sur iPhone.\n- Footnote (micro, faint): « Maquette : la capture est le vrai prototype Three.js. »"
+    },
+    {
+      "title": "Idée 3 — Pulse",
+      "layout": "split text+image",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_07.html",
+      "mockup": 3,
+      "mockup_note": "Tape quand la bille touche l’anneau",
+      "task_brief": "Idea slide, white background. Same layout as slide 5 (visuals LEFT 38 %, text RIGHT): AI visual ../img/pulse.webp as a tall rounded (24px) image, with a small phone-like frame (220px wide, auto height, 16px radius, subtle shadow, 6px dark border #111) containing the real game capture ../img/mock_pulse.webp overlapping the bottom-right corner of that image.\n\nRight column text, verbatim:\n- Pill (accent-soft): « IDÉE 3 · JOUER EN RYTHME »\n- Title (h1): « Pulse — ta musique se construit en jouant »\n- Tagline (h3, muted): « Chaque tap parfait ajoute une couche. »\n- Rule pill (filled accent, white text): « Tape quand la bille touche l’anneau »\n- 5 bullets (18px, bold lead-in):\n  • **Boucle** — des billes arrivent sur le tempo (112 BPM) ; parfait → une couche de plus (grosse caisse, charley, basse, accord, lead, éclats) ; raté → une couche tombe. Tu ne suis pas la musique, tu la construis.\n  • **Pourquoi ça marche** — le rythme reste un pilier (Magic Tiles 3 : 7,9 M de téléchargements/mois, playables +61 % de CVR) ; la musique 100 % synthétisée, c’est zéro licence et un contenu natif TikTok.\n  • **Audience** — plus jeune, combo et score à partager, cadence de contenu élevée.\n  • **Direction artistique** — noir-violet, noyau orange qui gagne des facettes à chaque couche, éclats jaune et violet.\n  • **Faisable** — Web Audio avec ordonnanceur en avance, zéro fichier ; risque : la latence audio sur mobile.\n- Footnote (micro, faint): « Maquette : la capture est le vrai prototype Three.js. »"
+    },
+    {
+      "title": "Comparatif des trois idées",
+      "layout": "comparison table",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_08.html",
+      "mockup": null,
+      "task_brief": "Comparison table slide: headline, then a clean table (no vertical borders, 1px var(--line) horizontal rules, 16px padding, 18px text). Columns: Critère | Fracas | Lumen | Pulse. Rating rows use filled dots ● (accent color) and hollow dots ○ (var(--ink-3)) in JetBrains Mono 22px.\n\nHeadline: « Trois boucles, trois profils de risque »\nSub-line (muted): « La recommandation de l’ordre de préférence tient compte du marché et de ce qui est faisable ici. »\n\nTable rows, verbatim:\n1. « Compris en 3 s » | ●●●●● | ●●●●○ | ●●●●●\n2. « Satisfaisant à regarder » | ●●●●● | ●●●○○ | ●●●●○\n3. « Originalité vs saturation » | ●●●●○ | ●●●○○ | ●●●●○\n4. « Faisabilité ici, sans asset » | ●●●●○ | ●●●●● | ●●●●○\n5. « Audience » | « large, tous âges » | « femmes 35-55 » | « 18-34, TikTok »\n6. « Risque principal » | « régler la physique » | « proche de la vague rotation » | « latence audio mobile »\n7. « Monétisation » | « interstitiel + rewarded » | « pub seule, indice rewarded » | « rewarded + kits de sons »\n\nBelow the table, a row of three ranked labels, verbatim, the first one in an accent-filled pill: « 1 · Fracas — recommandé » · « 2 · Lumen — le pari zen » · « 3 · Pulse — le pari TikTok »"
+    },
+    {
+      "title": "Recommandation et prochaines étapes",
+      "layout": "closing",
+      "output_path": "/home/z/projects/draft-8c781212-265b-4906-a532-b548b583915e/download/slides/slide_09.html",
+      "mockup": null,
+      "task_brief": "Closing slide, white background. Headline on top; then two columns: left (55 %) « Notre choix : Fracas » card list ; right (45 %) « Plan » as a numbered vertical list (numbers in JetBrains Mono accent). Below the two columns, a full-width dark band (background var(--primary), white text, 20px radius) with the call to action. Bottom-right small decorative image ../img/shapes.webp, 260px wide, rounded 20px, placed under the Plan list.\n\nHeadline: « Recommandation et prochaines étapes »\n\nLeft card title: « Notre choix : Fracas »\nLeft bullets (18px), verbatim:\n- La boucle la plus filmable : une créative = le jeu, échec visible en 15 s.\n- « Géométrie + action » : la seule catégorie géométrique primée en 2026, sans clone évident.\n- Large audience, physique en pur JavaScript, zéro asset : un prototype en une semaine.\n\nRight card title: « Plan »\nRight numbered items, verbatim:\n1. « Base jouable : niveaux, juice, son synthétisé — quelques heures. »\n2. « Build Web v1, test iPhone Safari via l’Aperçu puis GitHub Pages. »\n3. « Publication Web-first : TikTok Mini Games, Poki, zéro budget UA. »\n4. « Cibles : D1 > 40 %, D7 > 15 %, sessions < 90 s. »\n\nDark band text, verbatim (white, h2): « À toi de choisir : 1 Fracas · 2 Lumen · 3 Pulse »\nFootnote (micro, faint): « Seuils de rétention : GameTactics, oct. 2026. »"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Comparatif des trois idées</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Mise en page de secours : la slide reste correcte même si le CDN Tailwind ne répond pas.
+     (Tailwind, quand il est chargé, reprend la main sur les utilitaires.) */
+  h1, h2, h3, p { margin: 0; padding: 0; }
+  .slide { display: flex; flex-direction: column; }
+
+  .h1 { font-family: var(--font-heading); font-size: var(--fs-h1); font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; color: var(--primary); }
+  .sub { margin-top: 8px; font-size: var(--fs-body); line-height: 1.5; color: var(--ink-2); }
+
+  /* Tableau : filets horizontaux de 1 px uniquement, aucune bordure verticale. */
+  .cmp { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; }
+  .cmp th, .cmp td { text-align: left; vertical-align: middle; padding: 14px 0 14px 14px; border-bottom: 1px solid var(--line); font-size: var(--fs-body); font-weight: 400; line-height: 1.35; color: var(--primary); }
+  .cmp tr > *:first-child { padding-left: 0; }
+  .cmp thead th { font-weight: 700; padding-top: 0; }
+  .cmp tbody th { font-weight: 600; }
+  .dots { font-family: var(--font-num); font-size: 22px; line-height: 1.2; letter-spacing: 0.05em; white-space: nowrap; }
+  .dots .f { color: var(--accent); }
+  .dots .h { color: var(--ink-2); }
+  .num { font-weight: 500; word-spacing: -0.2em; }
+
+  .ranks { display: flex; flex-wrap: nowrap; gap: 16px; margin-top: auto; padding-top: 20px; }
+  .rank { display: inline-flex; align-items: center; flex: none; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-size: var(--fs-body); font-weight: 600; line-height: 1.2; }
+  .rank-first { border-color: var(--accent); background: var(--accent); color: var(--primary); font-weight: 700; } /* texte primaire sur accent : 6,3:1 */
+  .rank .num { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="slide flex flex-col">
+
+  <h1 class="h1">Trois boucles, trois profils de risque</h1>
+  <p class="sub">La recommandation de l’ordre de préférence tient compte du marché et de ce qui est faisable ici.</p>
+
+  <table class="cmp">
+    <colgroup><col style="width: 290px"><col style="width: 262px"><col style="width: 312px"><col style="width: 272px"></colgroup>
+    <thead>
+      <tr><th scope="col">Critère</th><th scope="col">Fracas</th><th scope="col">Lumen</th><th scope="col">Pulse</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Compris en <span class="num">3</span>&nbsp;s</th>
+        <td><span class="dots" role="img" aria-label="5 sur 5"><span class="f">●●●●●</span></span></td>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+        <td><span class="dots" role="img" aria-label="5 sur 5"><span class="f">●●●●●</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row">Satisfaisant à regarder</th>
+        <td><span class="dots" role="img" aria-label="5 sur 5"><span class="f">●●●●●</span></span></td>
+        <td><span class="dots" role="img" aria-label="3 sur 5"><span class="f">●●●</span><span class="h">○○</span></span></td>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row">Originalité vs saturation</th>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+        <td><span class="dots" role="img" aria-label="3 sur 5"><span class="f">●●●</span><span class="h">○○</span></span></td>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row">Faisabilité ici, sans asset</th>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+        <td><span class="dots" role="img" aria-label="5 sur 5"><span class="f">●●●●●</span></span></td>
+        <td><span class="dots" role="img" aria-label="4 sur 5"><span class="f">●●●●</span><span class="h">○</span></span></td>
+      </tr>
+      <tr>
+        <th scope="row">Audience</th>
+        <td>large, tous âges</td>
+        <td>femmes <span class="num">35-55</span></td>
+        <td><span class="num">18-34</span>, TikTok</td>
+      </tr>
+      <tr>
+        <th scope="row">Risque principal</th>
+        <td>régler la physique</td>
+        <td>proche de la vague rotation</td>
+        <td>latence audio mobile</td>
+      </tr>
+      <tr>
+        <th scope="row">Monétisation</th>
+        <td>interstitiel + rewarded</td>
+        <td>pub seule, indice rewarded</td>
+        <td>rewarded + kits de sons</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="ranks flex">
+    <span class="rank rank-first"><span class="num">1</span> · Fracas — recommandé</span>
+    <span class="rank"><span class="num">2</span> · Lumen — le pari zen</span>
+    <span class="rank"><span class="num">3</span> · Pulse — le pari TikTok</span>
+  </div>
+
+</div>
+</body>
+</html>

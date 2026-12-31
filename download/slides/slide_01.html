@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Couverture — 3 idées de jeu mobile</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Accent corail assombri réservé au texte : AA 4.5:1 sur blanc (5,2:1) et sur accent-soft (4,7:1).
+     L’accent pur #ff6b35 reste réservé aux aplats décoratifs (points, filets). */
+  :root { --accent-ink: #c2410c; }
+  html, body { margin: 0; padding: 0; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .nowrap { white-space: nowrap; }
+  .cover { display: flex; flex-direction: row; gap: 48px; }
+  .cover-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+  .cover-visual { flex: 0 0 42%; height: 608px; }
+  .cover-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 24px; }
+  .cover-pill { align-self: flex-start; white-space: nowrap; line-height: 20px; color: var(--accent-ink); }
+  .headline { font: 800 var(--fs-display)/1.05 var(--font-heading); letter-spacing: -0.025em; color: var(--primary); margin-top: 20px; text-wrap: balance; }
+  .sub { font: 400 var(--fs-h3)/1.3 var(--font-body); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+  .lede { font: 400 var(--fs-body)/1.5 var(--font-body); color: var(--ink-2); margin-top: 14px; text-wrap: balance; }
+  .tags { display: grid; grid-template-columns: repeat(3, max-content); justify-content: start; gap: 8px; margin-top: auto; }
+  .tag { display: inline-flex; align-items: center; white-space: nowrap; padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px; font: 500 var(--fs-small)/20px var(--font-body); color: var(--ink-2); }
+  .footnote { font: 400 var(--fs-micro)/1.4 var(--font-body); color: var(--ink-2); margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="slide cover flex">
+  <div class="cover-text flex-1 flex flex-col min-w-0">
+    <span class="pill cover-pill">DECK DE PITCH · 31 DÉCEMBRE 2026</span>
+    <h1 class="headline">Trois idées de jeu mobile</h1>
+    <h3 class="sub">Hyper-casual Web · portrait · <span class="nowrap">un doigt</span> · géométrique · <span class="nowrap">100 % code</span></h3>
+    <p class="lede">Une étude du marché casual et hybrid-casual <span class="nowrap">2025-2026,</span> les codes des créatives qui tournent, et trois boucles de jeu dont la maquette est déjà jouable.</p>
+    <div class="tags">
+      <span class="tag">Compris en 3 s</span>
+      <span class="tag">Jouable à un doigt</span>
+      <span class="tag">Satisfaisant à regarder</span>
+      <span class="tag">Peu d’assets</span>
+      <span class="tag">Safari iPhone</span>
+    </div>
+    <p class="footnote">Generated images for illustration; maquettes Three.js jouables dans la version HTML.</p>
+  </div>
+  <div class="cover-visual shrink-0 grow-0">
+    <img src="../img/cover.webp" alt="Visuel généré : personnage cube orange posé sur des blocs pastel">
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Ça marche / ça sature</title>
+<link rel="stylesheet" href="global.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  /* Accent corail assombri réservé au texte : AA 4.5:1 sur les cartes #f6f7f9 (~4,8:1).
+     L’accent pur #ff6b35 reste réservé aux aplats décoratifs (points). */
+  :root { --accent-ink: #c2410c; }
+  html, body { margin: 0; padding: 0; }
+  h1, h2, h3, p, ul { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  .nowrap { white-space: nowrap; }
+  .s3 { display: flex; flex-direction: column; }
+  .headline { font: 700 var(--fs-h1)/1.1 var(--font-heading); letter-spacing: -0.02em; color: var(--primary); margin-bottom: 20px; }
+  .cols { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 20px; }
+  .col { display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: 20px 24px; }
+  .col-title { display: flex; align-items: center; gap: 10px; font: 700 var(--fs-h3)/1.2 var(--font-heading); white-space: nowrap; }
+  .works .col-title { color: var(--accent-ink); }
+  .saturates .col-title { color: var(--ink-2); }
+  .dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; }
+  .works .dot { background: var(--accent); }
+  .saturates .dot { border: 2px solid var(--ink-2); }
+  .bullets { display: flex; flex-direction: column; gap: 9px; margin-top: 14px; }
+  .bullets li { display: flex; gap: 12px; font: 400 var(--fs-body)/1.42 var(--font-body); color: var(--ink-2); }
+  .bullets li strong { color: var(--primary); font-weight: 700; }
+  .marker { flex: 0 0 auto; width: 6px; height: 6px; border-radius: 50%; margin-top: 10px; }
+  .works .marker { background: var(--accent); }
+  .saturates .marker { border: 1.5px solid var(--ink-2); }
+  .band { margin-top: 16px; background: var(--accent-soft); border-radius: 20px; padding: 18px 20px; font: 600 var(--fs-body)/1.5 var(--font-body); color: var(--primary); text-wrap: balance; }
+  .footnote { font: 400 var(--fs-micro)/1.4 var(--font-body); color: var(--ink-2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="slide s3 flex flex-col">
+  <h1 class="headline">Où se trouve l’angle</h1>
+  <div class="cols grid grid-cols-2 gap-5">
+    <div class="card col works">
+      <h2 class="col-title"><span class="dot"></span>Ça marche en 2026</h2>
+      <ul class="bullets">
+        <li><span class="marker"></span><p><strong>Puzzle logique géométrique, femmes 35-55</strong> — Meowdoku : 70 M de téléchargements, 15,8 M$ de pub en nov. 2026 ; Pixel Flow! racheté plus d’1 Md$.</p></li>
+        <li><span class="marker"></span><p><strong>Géométrie + action</strong> — BALL x PIT, jeu iPhone de <span class="nowrap">l’année 2026 (Apple)</span>.</p></li>
+        <li><span class="marker"></span><p><strong>Rythme</strong> — Magic Tiles 3, 7,9 M de téléchargements en nov. 2026.</p></li>
+        <li><span class="marker"></span><p><strong>Jeu Web instantané</strong> — TikTok Mini Games (HTML5, 10 marchés, mai 2026) ; Poki, 100 M de joueurs par mois.</p></li>
+        <li><span class="marker"></span><p><strong>Playables</strong> — +49 % d’IPM ; <span class="nowrap">« une action, boucle d’essai »</span>.</p></li>
+      </ul>
+    </div>
+    <div class="card col saturates">
+      <h2 class="col-title"><span class="dot"></span>Ça sature ou décline</h2>
+      <ul class="bullets">
+        <li><span class="marker"></span><p><strong>Block, sort, flow</strong> — 2 000+ block puzzles en 6 mois ; Magic Sort et Color Block quittent le top 20 en nov. 2026.</p></li>
+        <li><span class="marker"></span><p><strong>Match-3</strong> — 120 lancements en 2026, aucun au-dessus de 100 k$/mois.</p></li>
+        <li><span class="marker"></span><p><strong>Idle en déclin</strong> ; runner et .io tenus par des titres de <span class="nowrap">10-15 ans</span>.</p></li>
+        <li><span class="marker"></span><p><strong>ASMR en thème</strong> — aucun hit mondial en 2026.</p></li>
+        <li><span class="marker"></span><p><strong>« 99 % fail »</strong> — commoditisé, ~80 % des annonceurs.</p></li>
+      </ul>
+    </div>
+  </div>
+  <div class="band">L’angle : une contrainte géométrique simple + une seconde mécanique (timing, lumière, musique), pensée pour la créative dès la première seconde.</div>
+  <p class="footnote">Sources : Sensor Tower, AppMagic, mobilegamer.biz, AppGrowing, Moloco.</p>
+</div>
+</body>
+</html>
