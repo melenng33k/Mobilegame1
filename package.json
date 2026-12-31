@@ -1,0 +1,24 @@
+{
+  "name": "jeu-mobile-hypercasual",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Jeu mobile hyper-casual créé en autonomie par une IA — Web natif (TypeScript + Three.js), portrait, un doigt, jouable dans Safari sur iPhone.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "builds:index": "node scripts/builds_index.mjs",
+    "test": "node scripts/test_build.mjs",
+    "typecheck": "tsc --noEmit",
+    "deck:build": "node scripts/deck_build.mjs",
+    "site": "node scripts/site.mjs",
+    "gh:export": "node scripts/gh_export.mjs"
+  },
+  "dependencies": {
+    "@types/three": "^0.188.0",
+    "cannon-es": "^0.20.0",
+    "three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
