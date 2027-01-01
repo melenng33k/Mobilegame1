@@ -20,7 +20,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const dmy = ms => new Date(ms).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
 const items = builds.map(b => `
-      <a class="build" href="/${encodeURIComponent(b.name)}/">
+      <a class="build" href="${encodeURIComponent(b.name)}/">
         <span class="n">Build v${b.n || '?'}</span>
         <span class="d">${dmy(b.date)}</span>
         <span class="go">Jouer →</span>
@@ -54,7 +54,7 @@ const html = `<!DOCTYPE html>
 </style>
 </head>
 <body>
-  <nav class="top"><a href="/deck/">Pitch : 3 idées de jeu →</a>${process.env.CI ? '' : '<a href="/dev/">Jeu en développement →</a>'}</nav>
+  <nav class="top"><a href="../deck/">Pitch : 3 idées de jeu →</a>${process.env.CI ? '' : '<a href="../dev/">Jeu en développement →</a>'}</nav>
   <h1>Builds</h1>
   ${builds.length ? `<nav>${items}
       </nav>` : '<p class="empty">Aucun build pour l’instant. Ils apparaîtront ici à chaque « génère un build ».</p>'}
