@@ -1,7 +1,7 @@
 # État du projet — réécrit à chaque jalon
 
-Dernière mise à jour : 2026-12-31, fin de l'étape 2. **Idée choisie par l'utilisateur : 1 Fracas.** Base jouable de bout
-en bout livrée ; **en attente des demandes d'itération une par une (étape 3)**.
+Dernière mise à jour : 2027-01-01, étape 3 (itérations). **Idée : 1 Fracas.** Site en ligne, itération 1 livrée
+(« tout bloc touché par la boule explose en particules »).
 
 ## Décisions prises
 
@@ -40,7 +40,16 @@ en bout livrée ; **en attente des demandes d'itération une par une (étape 3)*
 
 ## En cours
 
-- Rien ; attente de la première demande d'itération.
+- Rien ; attente de la demande d'itération suivante.
+
+## Itérations (étape 3)
+
+1. **Explosions** (2027-01-01) : tout bloc touché par la boule explose — 32 éclats de sa couleur + 10 étincelles,
+   son par matière (verre « shatter », bois/pierre « hit » grave/aigu), tremblement ; **onde de choc** (Δv ∝ masse,
+   rayon 3,0, biais vers le haut) qui propulse les voisins et **fait éclater le verre proche en chaîne** (via
+   `pendingBreaks`). Pool de particules 420 → 900. Un frein de boule testé puis retiré (il arrêtait la boule dans la
+   tour : 8/12 au lieu de 11). Équilibrage vérifié par `play_fracas.mjs` : niveau 1 **12/12 PARFAIT**, niveau 2
+   11/13, lancers ratés → RATÉ → PARTIE FINIE → rejouer ; 0 erreur JS. Modifié : `game/src/game/game.ts`.
 
 ## À faire
 

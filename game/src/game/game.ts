@@ -48,6 +48,7 @@ export class Game {
   private shadow: THREE.Mesh;
   private highest = 1;
   private pendingBreaks: Block[] = [];
+  private pendingSmash: Block[] = []; // blocs touchés par la boule → explosion
   private pendingWeak = false;
   private panelTitle: string | null = null;
 
@@ -74,7 +75,7 @@ export class Game {
     this.world = createWorld();
     this.tower = new Tower(scene, this.world, (e: { body: CANNON.Body; contact: CANNON.ContactEquation }) => this.onGlassHit(e.body, Math.abs(e.contact.getImpactVelocityAlongNormal())));
     this.pendulum = new Pendulum(scene, this.world);
-    this.particles = new Particles(420);
+    this.particles = new Particles(900);
     scene.add(this.particles.mesh);
     this.shaker = new Shaker(engine.camera);
     this.shaker.setRest(-0.3, 5, 17);
@@ -101,7 +102,7 @@ export class Game {
     this.pendulum.reset();
     this.phase = 0; this.flyTimer = 0; this.settleTimer = 0; this.slow = 0;
     this.weakHit = false; this.mult = 1; this.levelPoints = 0; this.down = 0;
-    this.pendingBreaks.length = 0; this.pendingWeak = false;
+    this.pendingBreaks.length = 0; this.pendingSmash.length = 0; this.pendingWeak = false;
     this.state = 'swing';
     this.hud.setLevel(n);
     this.hud.hidePanel();
@@ -152,17 +153,14 @@ export class Game {
       this.squash.value = 0.7; // écrasement à l'impact
       navigator.vibrate?.(15);
     }
-    const pitch = MATERIAL[block.spec.material].pitch;
-    if (block.spec.material === 'glass' && v > 4.5) {
-      if (!block.broken && !this.pendingBreaks.includes(block)) this.pendingBreaks.push(block);
-    } else if (v > 1.5) {
-      sfx('hit', pitch);
-    }
+    // Tout bloc touché par la boule explose en particules (appliqué après le step, hors narrowphase).
+    if (!this.pendingBreaks.includes(block) && !this.pendingSmash.includes(block)) this.pendingSmash.push(block);
     if (block.spec.weak && !this.weakHit && !this.pendingWeak) this.pendingWeak = true;
   }
 
-  /** Actions interdites pendant world.step : casser le verre, déclencher le bloc faible. */
+  /** Actions interdites pendant world.step : casser les blocs, déclencher le bloc faible. */
   private afterStep() {
+    // verre qui se brise en tombant (choc fort)
     for (const block of this.pendingBreaks) {
       this.tower.breakBlock(block);
       this.markDown(block);
@@ -171,7 +169,44 @@ export class Game {
       this.shaker.add(0.35);
     }
     this.pendingBreaks.length = 0;
+
+    // explosions : blocs touchés par la boule
+    let smashed = 0;
+    for (const block of this.pendingSmash) {
+      if (block.broken) continue;
+      this.smash(block);
+      smashed++;
+    }
+    this.pendingSmash.length = 0;
+    if (smashed > 0) navigator.vibrate?.(15);
     if (this.pendingWeak) { this.pendingWeak = false; this.weakBlock(); }
+  }
+
+  /** Explosion d'un bloc touché par la boule : éclats de sa couleur + étincelles + son adapté à la matière,
+   *  + onde de choc qui propulse les blocs voisins (la tour s'effondre, ça cascade). */
+  private smash(block: Block) {
+    this.tower.breakBlock(block);
+    this.markDown(block);
+    const p = block.mesh.position;
+    this.particles.burst(p, block.color, 32, { speed: 5.5, up: 3.2, size: 0.13, life: 0.75 });
+    this.particles.burst(p, COLORS.accent, 10, { speed: 7.5, up: 4.2, size: 0.09, life: 0.45 });
+    const mat = MATERIAL[block.spec.material];
+    sfx(block.spec.material === 'glass' ? 'shatter' : 'hit', Math.min(1, mat.pitch * (0.85 + Math.random() * 0.3)));
+    this.shaker.add(block.spec.material === 'stone' ? 0.45 : 0.3);
+
+    // Onde de choc : Δv uniforme (impulse ∝ masse), décroissante avec la distance, léger biais vers le haut.
+    // Le verre proche éclate aussi (réaction en chaîne), via la file pendingBreaks (appliquée à la frame suivante).
+    const R = 3.0;
+    for (const other of this.tower.alive) {
+      const dx = other.mesh.position.x - p.x;
+      const dy = other.mesh.position.y - p.y;
+      const dz = other.mesh.position.z - p.z;
+      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+      if (d > R || d < 1e-4) continue;
+      const f = other.body.mass * 7 * (1 - d / R);
+      other.body.applyImpulse(new CANNON.Vec3((dx / d) * f, (dy / d) * f + other.body.mass * 2.2, (dz / d) * f));
+      if (other.spec.material === 'glass' && d < R * 0.75 && !this.pendingBreaks.includes(other)) this.pendingBreaks.push(other);
+    }
   }
 
   private weakBlock() {
