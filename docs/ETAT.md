@@ -10,7 +10,7 @@ en bout livrée ; **en attente des demandes d'itération une par une (étape 3)*
 | Moteur | **Jeu Web natif** : TypeScript + Three.js (WebGL2) + Vite, physique cannon-es quand utile. Unity 6 ne tient pas sur ce sandbox (≈ 10 Go installés pour ~6,5 Go de disque ; CDN Unity routé vers la Chine). |
 | Assets | **Zéro fichier binaire** : géométrie, SFX et musique synthétisés en code. Visuels de pitch par génération d'images z.ai. |
 | Higgsfield, Google Slides | Non disponibles (l'utilisateur ne fournit rien) → replis : images z.ai, clips = **vraies maquettes Three.js**, deck en `.pptx` + HTML public. |
-| Hébergement | **GitHub : `melenng33k/Mobilegame1`** (créé par l'utilisateur, `main`). Contenu poussé par le connecteur via `npm run gh:export` (miroir texte ; images du deck en `.webp.b64`), workflow `.github/workflows/pages.yml` (npm ci → build → deck → site → Pages). + panneau Aperçu z.ai (port 3000). |
+| Hébergement | **GitHub : `melenng33k/Mobilegame1`** (créé par l'utilisateur, `main`). Contenu poussé par le connecteur via `npm run gh:export` (miroir texte ; images du deck en `.webp.b64`), workflow `.github/workflows/pages.yml` (npm install → build → deck → site → Pages). + panneau Aperçu z.ai (port 3000). |
 | Idées | 3 idées pitchées (**Fracas**, Lumen, Pulse) ; **Fracas choisi** le 2026-12-31. Concept et DA : `docs/JEU.md`. |
 | Jeu | `game/src/game/` : `game.ts` (états, score, boules, juice), `levels.ts` (générateur déterministe), `tower.ts` (physique cannon-es, verre qui se brise), `pendulum.ts`, `hud.ts`. |
 
@@ -26,7 +26,7 @@ en bout livrée ; **en attente des demandes d'itération une par une (étape 3)*
 | Slides HTML → `.pptx` (compétence pptx, `batch_html2pptx.js`) | OK, 9 slides, 3,7 Mo, `download/pitch-3-idees.pptx` |
 | Deck public (`deck/`, slides + 3 maquettes jouables) | OK, testé desktop et téléphone |
 | git | OK (5 commits) |
-| GitHub | `Mobilegame1` : **3 fichiers poussés** (README, index.html, .gitignore ; commit `5c1ff72`). Les 3 poussées suivantes (sources, docs+slides, images b64) ont été **refusées par l'utilisateur** dans la confirmation web — elles ont été lancées en parallèle, donc 3 demandes d'un coup. Rien d'autre n'a été poussé ; ne pas retenter sans son accord (`gh-export/` prêt, 67 fichiers ≈ 400 Ko, ~5 commits de ≤ 90 Ko, un seul agent, en séquence). |
+| GitHub | `Mobilegame1` : **poussée complète le 2027-01-01** — commits `5c1ff72` (README, index.html, .gitignore), `f83927f` package.json, `9fd09ede` game/, `796c81f8` scripts+tsconfig+Vite, `560e714a` deck-src/, `c22b0998` docs+CLAUDE.md, `45af2265` slides, `77eaa1fc`+`6740b848` images b64, puis `.github/workflows/pages.yml` **ajouté par l'utilisateur dans l'UI GitHub** (commit `9b0d84c` « Create pages.yml ») car le connecteur n'a pas la permission « workflows » (403 sous `.github/workflows/`, les fichiers normaux passent). Run #1 (`53137839271`) rejeté en 3 s : *Branch "main" is not allowed to deploy to github-pages due to environment protection rules* → règle de branche ajoutée par l'utilisateur (Settings → Environments → github-pages → Deployment branches → `main`). Relance : poussée de docs/ETAT.md (tout push sur main déclenche le workflow). URL visée : https://melenng33k.github.io/Mobilegame1/ . Pièges : la carte de confirmation du connecteur expire si l'utilisateur n'est pas sur la page z.ai ; l'API publique non authentifiée est vite limitée en débit (utiliser le connecteur ou les pages HTML). |
 
 ## Fait
 
@@ -44,7 +44,7 @@ en bout livrée ; **en attente des demandes d'itération une par une (étape 3)*
 
 ## À faire
 
-1. Sur accord de l'utilisateur : pousser les 67 fichiers de `gh-export/` (un agent, en séquence, ~5 commits → une confirmation chacun), puis Pages : le workflow tente `enablement: true` ; sinon 1 clic (Settings → Pages → Source : GitHub Actions). URL : https://melenng33k.github.io/Mobilegame1/ .
+1. Vérifier que le run Pages déclenché par la poussée de docs/ETAT.md réussit (Actions) et que https://melenng33k.github.io/Mobilegame1/ réponde ; sinon lire l'annotation du run (page HTML du run, « Annotations ») et corriger. Ensuite : itérations sur Fracas, une demande à la fois ; build + tag seulement sur « génère un build ».
 2. Build v1 quand l'utilisateur le demande (`npm run build` + tag `build-v1`).
 3. Idées d'itération (à proposer) : cadrage plus serré (tour plus grande à l'écran), musique de fond légère, ombres
    portées fausses, vibreur iOS (pas d'API), niveaux à deux tours, partage du score.
